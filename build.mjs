@@ -1,5 +1,6 @@
 // Gera dist/: páginas em HTML e fotos em webp. Hospeda-se em qualquer lugar que sirva arquivos.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { build } from 'esbuild';
 import sharp from 'sharp';
 import { fotos } from './src/fotos.mjs';
 import { moldura, paginas } from './src/paginas.mjs';
@@ -7,6 +8,7 @@ import { moldura, paginas } from './src/paginas.mjs';
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/img', { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 for (const f of ['estilo.css', 'site.js']) cpSync('src/' + f, 'dist/' + f);
+await build({ entryPoints: ['src/maquete.mjs'], outfile: 'dist/maquete.js', bundle: true, minify: true, format: 'iife', target: 'es2021', charset: 'utf8', legalComments: 'none' });
 const fontes = { 'fondamento.woff2': '@fontsource/fondamento/files/fondamento-latin-400-normal.woff2', 'garamond.woff2': '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2', 'garamond-italico.woff2': '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2' };
 for (const [d, o] of Object.entries(fontes)) cpSync('node_modules/' + o, 'dist/' + d);
 

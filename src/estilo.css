@@ -10,13 +10,16 @@ a { color: var(--sangue); text-underline-offset: .15em; }
 :focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
 .pular { position: absolute; left: -999px; } .pular:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; padding: .5rem 1rem; }
 
-header { position: sticky; top: 0; z-index: 5; background: #fff; box-shadow: 0 2px 10px #38080733; display: grid; grid-template-columns: auto 1fr; align-items: center; padding: .5rem clamp(1rem, 4vw, 4rem) 0; }
-.marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--sangue); font: 1.45rem/1.05 var(--titulo); padding-bottom: .5rem; }
-.marca img { height: 4.6rem; width: auto; } .marca b { display: block; font-weight: 400; color: var(--ouro); }
-header nav { display: grid; justify-items: end; }
-header nav a { color: var(--vinho); text-decoration: none; padding: .35rem 1rem; } header nav a:hover { color: var(--sangue); text-decoration: underline; }
-.topo a { font-size: 1.3rem; display: inline-block; } .linha { display: flex; } .linha a { font-size: 1.1rem; }
-header nav a[aria-current] { background: var(--ouro); color: #fff; }
+header { position: sticky; top: 0; z-index: 5; background: #fff; box-shadow: 0 2px 10px #38080733; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: .5rem clamp(1rem, 4vw, 4rem); }
+.marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--sangue); font: 1.4rem/1.05 var(--titulo); }
+.marca img { height: 4.4rem; width: auto; } .marca b { display: block; font-weight: 400; color: var(--ouro); }
+header nav { display: flex; align-items: center; gap: 1.5rem; }
+header nav a { position: relative; color: var(--vinho); text-decoration: none; font-size: 1.15rem; padding: .4rem 0; white-space: nowrap; transition: color .2s, background .2s; }
+header nav a:hover, header nav a[aria-current] { color: var(--sangue); }
+/* Um fio dourado abre-se do centro ao passar o mouse e marca a página atual. */
+header nav a:not(.destaque)::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: #b58d2f; transform: scaleX(0); transition: transform .25s ease; }
+header nav a:hover::after, header nav a:focus-visible::after, header nav a[aria-current]::after { transform: none; }
+header nav a.destaque { background: var(--sangue); color: #fff; padding: .45rem 1.1rem; } header nav a.destaque:hover, header nav a.destaque[aria-current] { background: var(--vinho); color: #fff; }
 .abre-menu { display: none; }
 
 h1, h2, .sub { font-family: var(--titulo); font-weight: 400; text-wrap: balance; }
@@ -59,6 +62,15 @@ figcaption { font-style: italic; font-size: 1.08rem; text-align: center; margin-
 .video::before { content: ''; position: absolute; left: 50%; top: 0; width: 100%; aspect-ratio: 16/9; transform: translateX(-50%); background: #38080755 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='28' fill='%23a30f0f'/%3E%3Cpath d='M24 18l20 12-20 12z' fill='%23fff'/%3E%3C/svg%3E") center/64px no-repeat; }
 .videos iframe { width: 100%; aspect-ratio: 16/9; border: 0; }
 
+.maquete { position: relative; scroll-margin-top: 5.6rem; aspect-ratio: 16/9; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fffaf0, #ead9bb); box-shadow: 0 10px 34px #38080766; font-size: 1.05rem; line-height: 1.35; }
+.maquete > img { width: 100%; height: 100%; object-fit: cover; } .maquete > .botao { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); }
+.maquete canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; } .maquete canvas:active { cursor: grabbing; } .maquete canvas:focus-visible { outline-offset: -3px; }
+.maquete .ponto { position: absolute; left: 0; top: 0; background: #fff; color: var(--vinho); border: 1px solid #b58d2f; font: inherit; padding: .1rem .6rem; cursor: pointer; } .maquete .ponto:hover, .maquete .ponto[aria-pressed=true] { background: var(--vinho); color: #fff; }
+.maquete.estreita .pontos { position: absolute; left: .8rem; right: .8rem; bottom: 4.1rem; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; pointer-events: none; } .maquete.estreita .ponto { position: static; pointer-events: auto; min-height: 2.2rem; }
+.maquete .ficha { position: absolute; left: .8rem; top: .8rem; max-width: min(21rem, calc(100% - 1.6rem)); margin: 0; background: #fffffff2; padding: .6rem .9rem; text-align: left; } .maquete .ficha strong { display: block; color: var(--sangue); }
+.maquete .controles { position: absolute; right: .8rem; bottom: .8rem; display: flex; gap: .4rem; } .maquete .controles button { background: var(--vinho); color: #fff; border: 0; font: inherit; min-width: 2.6rem; min-height: 2.6rem; padding: 0 .8rem; cursor: pointer; } .maquete .controles button:hover { background: var(--sangue); }
+.maquete + .nota { margin-top: 1rem; }
+
 .tempo, .sete { list-style: none; padding: 0; margin: 1.5rem auto 0; max-width: 46rem; text-align: left; }
 .tempo li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: .8rem 0; border-top: 1px solid var(--linha); } .tempo strong { font: 1.7rem/1.2 var(--titulo); color: var(--sangue); }
 .sete { counter-reset: n; } .sete li { counter-increment: n; display: flex; gap: 1rem; align-items: baseline; padding: .6rem 0; border-top: 1px solid var(--linha); } .sete li::before { content: counter(n); font: 1.7rem/1 var(--titulo); color: var(--sangue); width: 1.5rem; } .sete:not(.passos) span { margin-left: auto; font-style: italic; }
@@ -71,16 +83,19 @@ dialog { border: 0; padding: 0; background: none; color: #fff; max-width: 96vw; 
 footer { background: var(--vinho-escuro); color: #fff; display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; padding: 2.5rem clamp(1.25rem, 5vw, 5rem); font-size: 1.1rem; } main > .faixa:last-child { margin-bottom: 0; }
 footer img { height: 7rem; width: auto; background: #fff; border-radius: 50%; } footer strong { font: 1.5rem var(--titulo); } footer address { margin: 0; } footer nav { margin-left: auto; display: grid; gap: .3rem; } footer a { color: var(--ouro-claro); }
 
-@media (max-width: 1000px) {
+@media (max-width: 1290px) {
   .marca img { height: 3.4rem; } .marca { font-size: 1.2rem; }
-  .abre-menu { display: block; justify-self: end; background: var(--vinho); color: #fff; border: 0; font: 1.15rem 'EB Garamond', serif; padding: .6rem 1.1rem; }
-  header nav { display: none; grid-column: 1 / -1; justify-items: stretch; padding-bottom: .8rem; max-height: calc(100vh - 5rem); overflow: auto; } header nav.aberto { display: flex; flex-direction: column-reverse; }
-  .linha { display: block; } header nav a, .topo a { display: block; font-size: 1.2rem; padding: .55rem .5rem; border-top: 1px solid var(--linha); }
+  .abre-menu { display: block; background: var(--vinho); color: #fff; border: 0; font: 1.15rem 'EB Garamond', serif; padding: .6rem 1.1rem; cursor: pointer; }
+  header nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; box-shadow: 0 10px 14px #38080733; padding: 0 clamp(1rem, 4vw, 4rem) 1.2rem; max-height: calc(100vh - 4.5rem); overflow: auto; }
+  header nav.aberto { display: block; }
+  header nav a { display: block; font-size: 1.2rem; padding: .6rem 0; border-top: 1px solid var(--linha); } header nav a:not(.destaque)::after { display: none; }
+  header nav a.destaque { text-align: center; margin-top: .5rem; border: 0; }
 }
 @media (max-width: 800px) {
   body { font-size: 1.18rem; } main section:not(.abertura, .faixa) { margin-block: 3.2rem; }
   .duas, .inverte, .cartoes, .trio, .videos, .tres { grid-template-columns: 1fr; } .inverte > :first-child { order: 0; }
   .tempo li { grid-template-columns: 4.3rem 1fr; } .panorama img { min-height: 42vh; } footer nav { margin-left: 0; }
 }
+@media (max-width: 800px) { .maquete { aspect-ratio: 4/5; max-height: 74vh; width: 100%; } }
 @media (max-width: 420px) { .listas { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }

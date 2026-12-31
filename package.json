@@ -11,6 +11,8 @@
   "devDependencies": {
     "@fontsource-variable/eb-garamond": "^6.0.2",
     "@fontsource/fondamento": "^6.0.0",
-    "sharp": "^0.35.6"
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "three": "^0.170.0"
   }
 }

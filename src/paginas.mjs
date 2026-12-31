@@ -81,6 +81,7 @@ export const paginas = [
     descricao: 'A construção do claustro e da igreja do Preciosíssimo Sangue em Carlópolis, Paraná: projeto, etapas, fotos e vídeos.',
     corpo: () => abertura('Edificar a casa do Senhor', ['O novo mosteiro', 'e a igreja do Preciosíssimo Sangue', 'Carlópolis, Paraná'], 'projeto-aereo')
       + `<p class="legenda-panorama">Projeto do conjunto, visto do alto</p>`
+      + `<section class="centro">${titulo('Passeie pela maquete', 'A igreja e o entorno em 3D')}<div class="maquete" data-maquete><img src="maquete.webp" width="1600" height="900" loading="lazy" alt="Maquete 3D: igreja de tijolos com duas torres, pátio, prédios da entrada e árvores"><button class="botao" type="button">Ver em 3D</button></div><p class="nota">Maquete ilustrativa, feita a partir das imagens do projeto. As medidas e os fundos são aproximados, e o claustro não está representado.</p></section>`
       + duas(titulo('Por que construir', 'Uma casa para as que virão') + `<p>A casa de Jacarezinho fica no centro da cidade e tornou-se pequena para o número de irmãs. A vida contemplativa pede silêncio, e as novas vocações pedem espaço.</p><p>A resposta veio pela generosidade: um terreno doado no Sítio São João, no bairro Água da Limeira, em Carlópolis.</p>`, foto('obra-sao-jose'))
       + duas(titulo('A pedra fundamental', '24 de abril de 2022') + `<p>Dom Antônio Braz Benevente presidiu a Missa no próprio terreno. Depois, irmãs, sacerdotes e fiéis seguiram em procissão até o lugar da futura igreja, onde a primeira pedra foi abençoada.</p><p>A pedra é sinal de Cristo, sobre quem tudo se constrói.</p>`, foto('obra-terraplanagem'), 'inverte')
       + `<section class="centro">${titulo('Como está a obra', 'Situação publicada no ' + obra.quando)}<div class="etapas">${barra(obra.total)}${obra.andamento.map(barra).join('')}</div><div class="listas"><div><h3>Já concluído</h3><ul>${obra.prontas.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h3>Ainda por fazer</h3><ul>${obra.futuras.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></section>`
@@ -106,7 +107,7 @@ export const paginas = [
       + albuns.map((a) => `<section class="centro album">${titulo(a)}<div class="grade">${Object.keys(fotos).filter((id) => fotos[id][3] === a).map((id) => `<a href="img/${id}-${fotos[id].medidas.larguras.at(-1)}.webp" data-legenda="${fotos[id][1]}" data-credito="${fotos[id][2]}">${img(id, { sizes: '(min-width: 900px) 280px, 46vw' })}</a>`).join('')}</div></section>`).join(''); },
   },
   {
-    arquivo: 'ajude.html', menu: 'Como ajudar', principal: true, titulo: 'Como ajudar',
+    arquivo: 'ajude.html', menu: 'Como ajudar', titulo: 'Como ajudar',
     descricao: 'Doe para a construção do novo Mosteiro Preciosíssimo Sangue, em Carlópolis, Paraná.',
     corpo: () => abertura('Ajude a construir', ['Uma casa de oração por todos'])
       + duas(titulo('Faça uma doação', 'Pix ou depósito') + `<div class="pix"><span>Chave Pix (${doacao.pixTipo})</span><strong>${doacao.pix}</strong><button class="botao" type="button" data-copiar="${doacao.pix.replace(/\D/g, '')}">Copiar chave</button></div><dl>${doacao.conta.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="nota">Antes de concluir, confira o nome do titular. Estes são os dados divulgados na <a href="${doacao.fonte}">página da campanha</a>, do Padre Alex Nogueira, confessor das irmãs.</p>`, foto('obra-igreja-pilares'))
@@ -114,7 +115,7 @@ export const paginas = [
       + `<section class="centro">${foto('projeto-igreja', 'larga')}</section>`,
   },
   {
-    arquivo: 'contato.html', menu: 'Contato', principal: true, titulo: 'Contato',
+    arquivo: 'contato.html', menu: 'Contato', titulo: 'Contato',
     descricao: 'Endereço do Mosteiro Preciosíssimo Sangue em Carlópolis, Paraná.',
     corpo: () => abertura('Contato', ['Escreva e peça orações'])
       + duas(titulo('Onde estamos', 'Carlópolis, Paraná') + endereco
@@ -138,7 +139,8 @@ export const paginas = [
   },
 ];
 
-const link = (p, atual) => `<a href="${p.arquivo}"${p === atual ? ' aria-current="page"' : ''}>${p.menu}</a>`;
+const menu = ['comunidade', 'vida', 'devocao', 'vocacoes', 'novo-mosteiro', 'galeria', 'contato', 'ajude'].map((n) => paginas.find((x) => x.arquivo === n + '.html'));
+const link = (p, atual) => `<a${p.arquivo === 'ajude.html' ? ' class="destaque"' : ''} href="${p.arquivo}"${p === atual ? ' aria-current="page"' : ''}>${p.menu}</a>`;
 export const moldura = (p) => `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.arquivo === 'index.html' ? p.titulo : p.titulo + ' · ' + site.nome}</title><meta name="description" content="${p.descricao}">${site.aprovado ? '' : '<meta name="robots" content="noindex">'}
@@ -147,7 +149,7 @@ export const moldura = (p) => `<!doctype html>
 <body><a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header><a class="marca" href="index.html"><img src="selo.webp" width="739" height="900" alt=""><span><b>Mosteiro</b>Preciosíssimo Sangue</span></a>
 <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Principal"><div class="topo">${paginas.filter((x) => x.principal).map((x) => link(x, p)).join('')}</div><div class="linha">${paginas.filter((x) => x.menu && !x.principal).map((x) => link(x, p)).join('')}</div></nav></header>
+<nav id="menu" aria-label="Principal">${menu.map((x) => link(x, p)).join('')}</nav></header>
 <main id="conteudo">${p.corpo()}</main>
 <footer><img src="selo.webp" width="739" height="900" loading="lazy" alt=""><div><strong>${site.nome}</strong>${endereco}</div><nav aria-label="Rodapé"><a href="ajude.html">Como ajudar</a><a href="contato.html">Contato</a>${site.instagram ? `<a href="${site.instagram}">Instagram</a>` : ''}<a href="creditos.html">Fontes e créditos</a></nav></footer>
 <script src="site.js" defer></script></body></html>`;

@@ -1,6 +1,8 @@
 const menu = document.getElementById('menu'), abre = document.querySelector('.abre-menu');
 abre.onclick = () => abre.setAttribute('aria-expanded', menu.classList.toggle('aberto'));
 
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { abre.click(); abre.focus(); } });
+
 document.querySelectorAll('[data-copiar]').forEach((b) => (b.onclick = async () => {
   try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = 'Chave copiada'; } catch { b.textContent = 'Copie o número acima'; }
 }));
@@ -13,6 +15,14 @@ document.querySelectorAll('[data-video]').forEach((a) => (a.onclick = (e) => {
   Object.assign(f, { src: `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1`, title: a.textContent, allow: 'autoplay; fullscreen; encrypted-media', referrerPolicy: 'strict-origin-when-cross-origin' });
   a.replaceWith(f);
 }));
+
+// A maquete 3D (cerca de meio megabyte) só carrega quando pedida.
+const maquete = document.querySelector('[data-maquete]');
+if (maquete) {
+  const b = maquete.querySelector('button'), falhou = () => { b.textContent = 'O 3D não abriu neste aparelho'; b.disabled = true; };
+  maquete.addEventListener('maquete-falhou', falhou);
+  b.onclick = () => { b.disabled = true; b.textContent = 'Carregando…'; document.body.append(Object.assign(document.createElement('script'), { src: 'maquete.js', onerror: falhou })); };
+}
 
 const itens = [...document.querySelectorAll('.grade a')];
 if (itens.length) {
