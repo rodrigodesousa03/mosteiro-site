@@ -9,7 +9,8 @@ import { apelido, fotosDoPonto } from './pontos-fotos.mjs';
 import { arredores, ceu, copa, FRENTE, FUNDO, LADO, palma, PATAMAR } from './maquete-paisagem.mjs';
 import { construirInterior, livre, pontosDentro } from './maquete-interior.mjs';
 
-const executado = (nome) => `Construção bruta: ${obra.andamento.find(([n]) => n.startsWith(nome))[2].toLocaleString('pt-BR')}% executada (${obra.quando}).`;
+// window.obraAtual vem da planilha (site.js). Etapa que saiu do andamento não mostra porcentagem.
+const executado = (nome) => { const e = (window.obraAtual || obra.andamento).find(([n]) => n.startsWith(nome)); return e ? `Construção bruta: ${e[2].toLocaleString('pt-BR')}% executada.` : ''; };
 const pontos = [
   { nome: 'Igreja', em: [0, 19, -26], olhar: [0, 8, -20], de: [58, 24, 48], texto: `Dedicada ao Preciosíssimo Sangue. ${executado('Igreja')}` },
   { nome: 'Torres', em: [9, 52, -4], olhar: [0, 28, -4], de: [30, 34, 62], texto: 'Duas torres iguais, com sineira, agulha e cruz, marcam a chegada.' },

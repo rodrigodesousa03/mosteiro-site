@@ -1,8 +1,10 @@
-import { site, doacao, obra, videos } from './dados.mjs';
+import { readFileSync } from 'node:fs';
+import { site, doacao, obra, videos, mapasQuando } from './dados.mjs';
 import { fotos } from './fotos.mjs';
 import { pontoDaFoto } from './pontos-fotos.mjs';
 
 const num = (n) => n.toLocaleString('pt-BR');
+const mapas = JSON.parse(readFileSync(new URL('./mapas.json', import.meta.url))); // feito por npm run mapas
 export const img = (id, { sizes = '100vw', eager = false } = {}) => {
   if (!fotos[id]) throw new Error('foto sem cadastro: ' + id);
   const { w, h, larguras } = fotos[id].medidas;
@@ -21,6 +23,18 @@ const barra = ([nome, arrecadado, feito]) => `<div class="etapa"><h3>${nome}</h3
 const video = ([id, t, capa]) => `<a class="video" data-video="${id}" href="https://www.youtube.com/watch?v=${id}">${img(capa, { sizes: '(min-width: 900px) 360px, 92vw' })}<span>${t}</span></a>`;
 const endereco = `<address>${site.endereco.join('<br>')}</address>`;
 
+const escapa = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const dia = (d) => d ? `<time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>` : '';
+const resumo = (t, n) => { const s = t.replace(/\s+/g, ' '); return s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)).replace(/[\s,;:.]+$/, '') + '…'; };
+const fotoMensagem = (m, classe) => m.medidas ? `<img class="${classe}" src="${m.medidas.src}" width="${m.medidas.w}" height="${m.medidas.h}" alt="">` : '';
+
+export const mensagens = [], links = []; // o build.mjs preenche antes de gerar as páginas
+export const paginaMensagem = (m) => ({
+  arquivo: m.arquivo, dentroDe: 'mensagens.html', titulo: escapa(m.titulo), descricao: escapa(resumo(m.texto, 155)), imagem: m.medidas?.src,
+  corpo: () => abertura(escapa(m.titulo), m.data ? [dia(m.data)] : [])
+    + `<article class="mensagem">${fotoMensagem(m, 'retrato')}${m.texto.split(/\n\s*\n/).map((p) => `<p>${escapa(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}</article><p class="volta"><a href="mensagens.html">Todas as mensagens</a></p>`,
+});
+
 export const paginas = [
   {
     arquivo: 'index.html', menu: '', titulo: 'Mosteiro Preciosíssimo Sangue',
@@ -29,7 +43,7 @@ export const paginas = [
       + `<p class="legenda-panorama">Projeto da nova igreja, em construção</p>`
       + `<section class="centro">${titulo('Uma casa de oração', 'Pela Igreja e pelo mundo')}<p>No silêncio do claustro, uma família de irmãs oferece a vida inteira a Deus. Adoram o Sangue de Cristo, derramado por amor, e nele colocam as dores, os pedidos e as esperanças de todos.</p>${foto('irmas', 'larga natural')}</section>`
       + `<section class="cartoes">${cartao('comunidade.html', 'pioneiras', 'Nossa história', 'De seis irmãs, em 2014, a uma comunidade que precisou de uma casa maior.')}${cartao('vida.html', 'lamparinas', 'Vida contemplativa', 'A Missa, a adoração, o canto e o trabalho das mãos.')}${cartao('vocacoes.html', 'votos-assinatura', 'Vocações', 'Deus chama ainda hoje. Talvez chame você.')}</section>`
-      + duas(titulo('O novo mosteiro', 'Uma obra de muitas mãos') + `<p>A casa de Jacarezinho ficou pequena. Em um terreno doado em Carlópolis, afastado da cidade, sobem hoje o claustro e a igreja dedicada ao Preciosíssimo Sangue.</p>${barra(obra.andamento[0])}${barra(obra.andamento[1])}<p class="nota">Situação publicada no ${obra.quando}.</p><p>${botao('novo-mosteiro.html', 'Conheça a obra')}</p>`, foto('obra-claustro'))
+      + duas(titulo('O novo mosteiro', 'Uma obra de muitas mãos') + `<p>A casa de Jacarezinho ficou pequena. Em um terreno doado em Carlópolis, afastado da cidade, sobem hoje o claustro e a igreja dedicada ao Preciosíssimo Sangue.</p><div data-obra="partes" data-planilha="${obra.planilha}">${barra(obra.andamento[0])}${barra(obra.andamento[1])}</div><p class="nota">Situação atual da obra.</p><p>${botao('novo-mosteiro.html', 'Conheça a obra')}</p>`, foto('obra-claustro'))
       + faixa('Bendito e adorado', 'Bendito e adorado seja o Preciosíssimo Sangue de Jesus. É a jaculatória que as irmãs rezam ao fim de cada oração.', botao('devocao.html', 'Conheça a devoção', 'claro') + botao('ajude.html', 'Ajude a construir')),
   },
   {
@@ -88,9 +102,12 @@ export const paginas = [
       + `<section class="centro">${titulo('O claustro e os jardins', 'Como será')}</section><section class="trio">${no3d('projeto-claustro')}${no3d('projeto-claustro-encosta')}${no3d('projeto-jardim')}</section><section class="centro"><p class="nota">Imagens ilustrativas do projeto; a construção pode ter diferenças.</p><p>${botao('galeria.html', 'Ver todas as imagens')}</p></section>`
       + duas(titulo('Por que construir', 'Uma casa para as que virão') + `<p>A casa de Jacarezinho fica no centro da cidade e tornou-se pequena para o número de irmãs. A vida contemplativa pede silêncio, e as novas vocações pedem espaço.</p><p>A resposta veio pela generosidade: um terreno doado no Sítio São João, no bairro Água da Limeira, em Carlópolis.</p>`, foto('obra-sao-jose'))
       + duas(titulo('A pedra fundamental', '24 de abril de 2022') + `<p>Dom Antônio Braz Benevente presidiu a Missa no próprio terreno. Depois, irmãs, sacerdotes e fiéis seguiram em procissão até o lugar da futura igreja, onde a primeira pedra foi abençoada.</p><p>A pedra é sinal de Cristo, sobre quem tudo se constrói.</p>`, foto('obra-terraplanagem'), 'inverte')
-      + `<section class="centro">${titulo('Como está a obra', 'Situação publicada no ' + obra.quando)}<div class="etapas">${barra(obra.total)}${obra.andamento.map(barra).join('')}</div><div class="listas"><div><h3>Já concluído</h3><ul>${obra.prontas.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h3>Ainda por fazer</h3><ul>${obra.futuras.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></section>`
+      + `<section class="centro">${titulo('Como está a obra', 'Situação atual')}<div class="etapas" data-obra="todas" data-planilha="${obra.planilha}">${barra(obra.total)}${obra.andamento.map(barra).join('')}</div><div class="listas"><div><h3>Já concluído</h3><ul data-obra="concluido">${obra.prontas.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h3>Ainda por fazer</h3><ul data-obra="a fazer">${obra.futuras.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></section>`
       + `<section class="centro">${foto('obra-claustro-fora', 'larga')}</section><section class="trio">${no3d('obra-claustro')}${foto('obra-arcos')}${no3d('obra-igreja-pilares')}</section>`
-      + `<section class="centro">${titulo('Milhares de mãos')}<div class="numeros"><p><strong>5.407</strong>colaboradores em 2022, de 1.130 municípios</p><p><strong>9.388</strong>colaboradores em 2023, de 1.566 municípios</p></div></section>`
+      + `<section class="centro maos">${titulo('Milhares de mãos', 'De todo o Brasil e de outras terras')}<div class="numeros"><p><strong>${num(mapas.municipios)}</strong>municípios do Brasil</p><p><strong>${num(mapas.paises.length)}</strong>outros países</p></div>`
+        + `<p>Em dourado, os lugares de onde já veio alguma ajuda para o mosteiro${mapasQuando ? `, ${mapasQuando}` : ''}.</p>`
+        + `<div class="duas"><div class="busca" data-cidades hidden><label for="cidade">A sua cidade já está no mapa?</label><input id="cidade" type="search" autocomplete="off" placeholder="Escreva o nome da cidade"><ul></ul><p role="status"></p></div><div class="mapa"><img src="mapa-brasil.webp" width="1400" height="1400" loading="lazy" alt="Mapa do Brasil com os municípios que têm colaboradores em dourado, presentes em todos os estados"></div></div>`
+        + `<div class="mapa"><img src="mapa-mundo.webp" width="2200" height="1100" loading="lazy" alt="Mapa do mundo com o Brasil e os outros países que têm colaboradores em dourado"></div><p>${mapas.paises.slice(0, -1).join(', ')} e ${mapas.paises.at(-1)}.</p></section>`
       + `<section class="centro">${titulo('Veja em vídeo')}<div class="videos">${videos.map(video).join('')}</div></section>`
       + faixa('Ajude a construir', 'Toda oferta, grande ou pequena, vira parede, teto e altar.', botao('ajude.html', 'Fazer uma doação')),
   },
@@ -103,6 +120,18 @@ export const paginas = [
       + `<section class="centro">${titulo('Primeiros passos')}<ol class="sete passos">${['Reze todos os dias e peça luz ao Espírito Santo.', 'Participe da Missa e confesse-se com frequência.', 'Converse com um sacerdote ou diretor espiritual.', 'Fale com as irmãs e conheça a comunidade.'].map((x) => `<li><span>${x}</span></li>`).join('')}</ol></section>`
       + duas(titulo('O caminho de formação', 'Do primeiro contato aos votos') + `<p>Na vida religiosa, a formação é gradual. Depois do acompanhamento vocacional vêm, em geral, o aspirantado e o postulantado, o noviciado, os votos temporários e, por fim, a profissão perpétua.</p><p>Em cada etapa, a jovem e a comunidade discernem juntas.</p>`, foto('votos-assinatura'), 'inverte')
       + faixa('Fale com as irmãs', 'Escreva, conte a sua história e peça as orações da comunidade.', botao('contato.html', 'Entrar em contato')),
+  },
+  {
+    arquivo: 'mensagens.html', menu: 'Mensagens', titulo: 'Mensagens',
+    descricao: 'Mensagens das irmãs do Mosteiro Preciosíssimo Sangue aos amigos e benfeitores.',
+    corpo: () => abertura('Mensagens', ['Palavras das irmãs aos amigos do mosteiro'])
+      + `<section class="mensagens">${mensagens.map((m) => `<a href="${m.arquivo}">${fotoMensagem(m, 'miniatura')}<span><strong>${escapa(m.titulo)}</strong>${dia(m.data)}<span>${escapa(resumo(m.texto, 210))}</span></span></a>`).join('') || '<p>Em breve.</p>'}</section>`,
+  },
+  {
+    arquivo: 'links.html', menu: 'Links', titulo: 'Links',
+    descricao: 'Páginas da Igreja e de amigos indicadas pelo Mosteiro Preciosíssimo Sangue.',
+    corpo: () => abertura('Links', ['Outras páginas para conhecer'])
+      + `<section class="mensagens">${titulo('Links externos')}${links.map((l) => `<a href="${escapa(l.url)}" target="_blank" rel="noopener"><span><strong>${escapa(l.titulo)}</strong>${l.descricao ? `<span>${escapa(l.descricao)}</span>` : ''}<small>${escapa(l.lugar)} (abre em outra aba)</small></span></a>`).join('') || '<p class="centro">Em breve.</p>'}</section>`,
   },
   {
     arquivo: 'galeria.html', menu: 'Fotos', titulo: 'Fotos',
@@ -138,22 +167,24 @@ export const paginas = [
       ['https://www.educadora.fm.br/jornal-educadora/santa-missa-e-bencao-lancamento-da-pedra-fundamental-da-igreja-preciosissimo-sangue-em-carlopolis-pr', 'Rádio Educadora: pedra fundamental (2022)'],
       ['https://revistaavemaria.com.br/a-devocao-ao-preciosissimo-sangue-de-jesus-redencao-misericordia-e-esperanca.html', 'Revista Ave Maria: a devoção e a vida no mosteiro (2024)'],
       [doacao.fonte, 'Padre Alex Nogueira: andamento da obra e doações (2026)'],
+      ['https://servicodados.ibge.gov.br/api/docs/malhas', 'IBGE: contorno e nomes dos municípios nos mapas'],
+      ['https://www.naturalearthdata.com/', 'Natural Earth: contorno dos países no mapa do mundo'],
       ['https://www.irmaspjc.org/institucional/nosso-carisma', 'Instituto das Pobres de Jesus Cristo: carisma'],
     ].map(([u, t]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul>${titulo('Fotos')}<ul>${Object.values(fotos).map((f) => `<li>${f[1]}: ${f[2]}</li>`).join('')}</ul></section>`,
   },
 ];
 
-const menu = ['comunidade', 'vida', 'devocao', 'vocacoes', 'novo-mosteiro', 'galeria', 'contato', 'ajude'].map((n) => paginas.find((x) => x.arquivo === n + '.html'));
-const link = (p, atual) => `<a${p.arquivo === 'ajude.html' ? ' class="destaque"' : ''} href="${p.arquivo}"${p === atual ? ' aria-current="page"' : ''}>${p.menu}</a>`;
+const menu = ['comunidade', 'vida', 'devocao', 'vocacoes', 'novo-mosteiro', 'mensagens', 'galeria', 'links', 'contato', 'ajude'].map((n) => paginas.find((x) => x.arquivo === n + '.html'));
+const link = (p, atual) => `<a${p.arquivo === 'ajude.html' ? ' class="destaque"' : ''} href="${p.arquivo}"${p === atual ? ' aria-current="page"' : p.arquivo === atual.dentroDe ? ' aria-current="true"' : ''}>${p.menu}</a>`;
 export const moldura = (p) => `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.arquivo === 'index.html' ? p.titulo : p.titulo + ' · ' + site.nome}</title><meta name="description" content="${p.descricao}">${site.aprovado ? '' : '<meta name="robots" content="noindex">'}
-<meta property="og:title" content="${p.titulo}"><meta property="og:description" content="${p.descricao}"><meta property="og:locale" content="pt_BR"><meta name="theme-color" content="#540403">
+<meta property="og:title" content="${p.titulo}"><meta property="og:description" content="${p.descricao}"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="${site.url}${p.arquivo}"><meta property="og:image" content="${site.url}${p.imagem || 'maquete.webp'}"><meta name="theme-color" content="#540403">
 <link rel="icon" href="favicon.png"><link rel="preload" href="fondamento.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="estilo.css"></head>
 <body><a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header><a class="marca" href="index.html"><img src="selo.webp" width="739" height="900" alt=""><span><b>Mosteiro</b>Preciosíssimo Sangue</span></a>
 <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" aria-label="Principal">${menu.map((x) => link(x, p)).join('')}</nav></header>
 <main id="conteudo">${p.corpo()}</main>
-<footer><img src="selo.webp" width="739" height="900" loading="lazy" alt=""><div><strong>${site.nome}</strong>${endereco}</div><nav aria-label="Rodapé"><a href="ajude.html">Como ajudar</a><a href="contato.html">Contato</a>${site.instagram ? `<a href="${site.instagram}">Instagram</a>` : ''}<a href="creditos.html">Fontes e créditos</a></nav></footer>
+<footer><img src="selo.webp" width="739" height="900" loading="lazy" alt=""><div><strong>${site.nome}</strong>${endereco}<p class="cnpj">CNPJ ${doacao.cnpj}</p></div><nav aria-label="Rodapé"><a href="ajude.html">Como ajudar</a><a href="contato.html">Contato</a>${site.instagram ? `<a href="${site.instagram}">Instagram</a>` : ''}<a href="creditos.html">Fontes e créditos</a></nav></footer>
 <script src="site.js" defer></script></body></html>`;

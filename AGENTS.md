@@ -7,7 +7,7 @@ Site público do Mosteiro Preciosíssimo Sangue. O [README](README.md) diz como 
 - Textos em português. Não invente fatos sobre as irmãs: dado novo precisa de fonte (página `creditos.html`) ou da confirmação delas. Dado que falta fica vazio em `src/dados.mjs`.
 - O repositório é público e todo envio para `main` publica o site. Só envie com o ok do usuário.
 - `aprovado: false` mantém o site fora dos buscadores. Só muda quando as irmãs aprovarem.
-- Visual sóbrio. Um menu com fita, medalhão e cruz foi recusado por ser "personalidade demais": hoje é uma linha, com um fio dourado na página atual. Ele recolhe até 1290 px, para o nome não quebrar.
+- Visual sóbrio. Um menu com fita, medalhão e cruz foi recusado por ser "personalidade demais": hoje é uma linha, com um fio dourado na página atual. Ele recolhe até 1345 px (cabe em linha nos notebooks de 1366), para o nome não quebrar. Com dez itens está no limite: item novo pede tirar outro.
 - As imagens `projeto-*` são ilustrativas (parecem retocadas por IA) e levam o crédito "Imagem ilustrativa do projeto".
 - Do conjunto original de 28 imagens ficaram de fora, de propósito, a da cripta com caixão e as que mostram figuras encapuzadas.
 
@@ -32,6 +32,26 @@ Site público do Mosteiro Preciosíssimo Sangue. O [README](README.md) diz como 
 - `pontos`, `pontosDentro` e `pontos-fotos.mjs` se ligam pelo `apelido` do nome: mudou o nome de um lugar, mude lá.
 - `LARGURAS` é posto pelo `build.mjs`, por isso a maquete é empacotada depois das fotos.
 - Endereços de CSS, JS e capa ganham `?v=` no build; sem isso o navegador mostra a versão antiga. Arquivo novo que muda de conteúdo entra em `comVersao`.
+
+## Mapas dos colaboradores
+
+- O site mostra só lugares e contagens, nunca valores, rankings ou "piores". A cor de quem falta é neutra, de propósito: vermelho soaria como cobrança.
+- `ferramentas/mapas.mjs` para com erro se um nome da planilha não existir no IBGE ou em `ferramentas/paises.json`: acrescente a grafia (`OUTROS_NOMES`), não ignore o erro.
+- O IBGE já chama Governador Edison Lobão (MA) de Ribeirãozinho do Maranhão. Boa Esperança do Norte (MT) está na lista do IBGE, mas não na malha: a busca responde sem o ponto.
+- Os números de colaboradores de 2022 e 2023 (outra fonte) saíram a pedido do usuário: o bloco usa só os totais das planilhas.
+
+## Andamento da obra
+
+- `src/site.js` lê a aba "Obra" e refaz as barras e listas (`data-obra`) da página inicial, de `novo-mosteiro.html` e os textos da maquete (`window.obraAtual`; a maquete espera `obraPronta`). O desenho da barra existe em `paginas.mjs` e em `site.js`: mude nos dois.
+- O nome "Claustro…" ou "Igreja…" no começo da etapa liga a linha à maquete.
+- O texto da planilha entra como texto, nunca como HTML.
+
+## Mensagens e links
+
+- Transcreva os cartões como estão. Erro claro de português só se corrige com o ok do usuário; dúvida de conteúdo (citação, documento) vai para as irmãs.
+- Na geração agendada, planilha que não abre faz o build parar, para o site no ar não voltar à reserva. Num envio normal, usa a reserva e avisa.
+- Aba que não existe faz o Google devolver a primeira aba: por isso as colunas são sempre conferidas.
+- O GitHub desliga tarefas agendadas depois de 60 dias sem atividade no repositório: se as mensagens pararem de sair, religue em Actions.
 
 ## Conferir
 

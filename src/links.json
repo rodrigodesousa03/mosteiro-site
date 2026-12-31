@@ -1,0 +1,38 @@
+[
+  {
+    "titulo": "Instagram do mosteiro",
+    "link": "https://www.instagram.com/mosteiropreciosissimosangue/",
+    "descricao": "Fotos e notícias do mosteiro: @mosteiropreciosissimosangue",
+    "publicar": "Sim"
+  },
+  {
+    "titulo": "A Santa Sé",
+    "link": "https://www.vatican.va/content/vatican/pt.html",
+    "descricao": "Página oficial do Vaticano, em português.",
+    "publicar": "Sim"
+  },
+  {
+    "titulo": "CNBB",
+    "link": "https://www.cnbb.org.br/",
+    "descricao": "Conferência Nacional dos Bispos do Brasil.",
+    "publicar": "Sim"
+  },
+  {
+    "titulo": "Diocese de Jacarezinho",
+    "link": "https://diocesejacarezinho.org/",
+    "descricao": "A diocese onde está o mosteiro, no Paraná.",
+    "publicar": "Sim"
+  },
+  {
+    "titulo": "Ordem de São Bento",
+    "link": "https://osb.org/pt-br/",
+    "descricao": "Página internacional dos beneditinos.",
+    "publicar": "Sim"
+  },
+  {
+    "titulo": "Mosteiros beneditinos no Brasil",
+    "link": "https://oraetlabora.com.br/mosteiros",
+    "descricao": "Diretório com mapa, endereços e horários de Missas e ofícios.",
+    "publicar": "Sim"
+  }
+]
