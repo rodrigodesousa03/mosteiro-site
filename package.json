@@ -1,0 +1,16 @@
+{
+  "name": "mosteiro-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource-variable/eb-garamond": "^6.0.2",
+    "@fontsource/fondamento": "^6.0.0",
+    "sharp": "^0.35.6"
+  }
+}
