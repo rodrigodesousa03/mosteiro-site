@@ -1,14 +1,15 @@
 // Gera dist/: páginas em HTML e fotos em webp. Hospeda-se em qualquer lugar que sirva arquivos.
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import sharp from 'sharp';
 import { fotos } from './src/fotos.mjs';
 import { moldura, paginas } from './src/paginas.mjs';
+import { fotosDoPonto } from './src/pontos-fotos.mjs';
 
 rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/img', { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 for (const f of ['estilo.css', 'site.js']) cpSync('src/' + f, 'dist/' + f);
-await build({ entryPoints: ['src/maquete.mjs'], outfile: 'dist/maquete.js', bundle: true, minify: true, format: 'iife', target: 'es2021', charset: 'utf8', legalComments: 'none' });
 const fontes = { 'fondamento.woff2': '@fontsource/fondamento/files/fondamento-latin-400-normal.woff2', 'garamond.woff2': '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2', 'garamond-italico.woff2': '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-italic.woff2' };
 for (const [d, o] of Object.entries(fontes)) cpSync('node_modules/' + o, 'dist/' + d);
 
@@ -21,6 +22,14 @@ await Promise.all(Object.keys(fotos).map(async (id) => {
   await Promise.all(larguras.map((l) => sharp(data).resize(l).webp({ quality: 78 }).toFile(`dist/img/${id}-${l}.webp`)));
 }));
 
-for (const p of paginas) writeFileSync('dist/' + p.arquivo, moldura(p));
+// Depois das fotos: a maquete precisa saber a maior largura de cada uma.
+await build({ entryPoints: ['src/maquete.mjs'], outfile: 'dist/maquete.js', bundle: true, minify: true, format: 'iife', target: 'es2021', charset: 'utf8', legalComments: 'none', define: { LARGURAS: JSON.stringify(Object.fromEntries(Object.keys(fotos).map((id) => [id, fotos[id].medidas.larguras.at(-1)]))) } });
+for (const p of Object.values(fotosDoPonto).flat()) if (!fotos[p]) throw new Error('foto sem cadastro em src/pontos-fotos.mjs: ' + p);
+
+// Endereço muda junto com o conteúdo (?v=…), para o navegador não mostrar a versão antiga guardada.
+const comVersao = (texto, nomes) => nomes.reduce((t, n) => t.replaceAll(new RegExp(`(["'])${n.replace('.', '\\.')}\\1`, 'g'), `$1${n}?v=${createHash('sha1').update(readFileSync('dist/' + n)).digest('hex').slice(0, 8)}$1`), texto);
+writeFileSync('dist/maquete.js', comVersao(readFileSync('dist/maquete.js', 'utf8'), ['maquete-quadro.webp']));
+writeFileSync('dist/site.js', comVersao(readFileSync('dist/site.js', 'utf8'), ['maquete.js']));
+for (const p of paginas) writeFileSync('dist/' + p.arquivo, comVersao(moldura(p), ['estilo.css', 'site.js', 'maquete.webp']));
 for (const p of paginas) for (const [, u] of moldura(p).matchAll(/(?:href|src)="([^":#]+)"/g)) if (!existsSync('dist/' + u)) throw new Error(`${p.arquivo}: não existe ${u}`);
 console.log(`dist/: ${paginas.length} páginas, ${Object.keys(fotos).length} fotos`);

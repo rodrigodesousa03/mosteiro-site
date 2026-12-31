@@ -68,6 +68,10 @@ figcaption { font-style: italic; font-size: 1.08rem; text-align: center; margin-
 .maquete .ponto { position: absolute; left: 0; top: 0; background: #fff; color: var(--vinho); border: 1px solid #b58d2f; font: inherit; padding: .1rem .6rem; cursor: pointer; } .maquete .ponto:hover, .maquete .ponto[aria-pressed=true] { background: var(--vinho); color: #fff; }
 .maquete:is(.estreita, .dentro) .pontos:not([hidden]) { position: absolute; left: .8rem; right: .8rem; bottom: 4.1rem; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; pointer-events: none; } .maquete:is(.estreita, .dentro) .ponto { position: static; pointer-events: auto; min-height: 2.2rem; }
 .maquete .ficha { position: absolute; left: .8rem; top: .8rem; max-width: min(21rem, calc(100% - 1.6rem)); margin: 0; background: #fffffff2; padding: .6rem .9rem; text-align: left; } .maquete .ficha strong { display: block; color: var(--sangue); }
+.maquete .ficha .tiras { display: flex; gap: .4rem; margin-top: .5rem; } .maquete .ficha .tiras button { flex: 0 1 5.4rem; min-width: 0; background: none; border: 0; padding: 0; font: inherit; font-size: .92rem; color: var(--vinho); cursor: pointer; } .maquete .ficha .tiras img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; } .maquete .ficha .tiras button:hover { color: var(--sangue); text-decoration: underline; }
+.no3d { color: var(--sangue); white-space: nowrap; margin-left: .4rem; } dialog .no3d { display: inline-block; color: #fff; border: 1px solid #f3dc9a; padding: .4rem 1rem; margin: 0 .2rem; text-decoration: none; } dialog [hidden] { display: none; }
+.maquete.estreita .pontos:not([hidden]) { left: 0; right: 0; padding: 0 .8rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; pointer-events: auto; } .maquete.estreita .ponto { flex: none; }
+.maquete.estreita .ficha .tiras button:nth-child(n+4) { display: none; } .maquete.estreita .ficha { padding: .45rem .7rem; font-size: .98rem; line-height: 1.25; }
 .maquete .porta { position: absolute; right: .8rem; top: .8rem; background: var(--sangue); color: #fff; border: 1px solid #f3dc9a; font: inherit; min-height: 2.6rem; padding: 0 1rem; cursor: pointer; } .maquete .porta:hover { background: var(--vinho); } .maquete.estreita .ficha { top: 4rem; }
 .maquete .controles { position: absolute; right: .8rem; bottom: .8rem; display: flex; gap: .4rem; } .maquete .controles button { background: var(--vinho); color: #fff; border: 0; font: inherit; min-width: 2.6rem; min-height: 2.6rem; padding: 0 .8rem; cursor: pointer; } .maquete .controles button:hover { background: var(--sangue); }
 .maquete + .nota { margin-top: 1rem; }
@@ -97,6 +101,6 @@ footer img { height: 7rem; width: auto; background: #fff; border-radius: 50%; } 
   .duas, .inverte, .cartoes, .trio, .videos, .tres { grid-template-columns: 1fr; } .inverte > :first-child { order: 0; }
   .tempo li { grid-template-columns: 4.3rem 1fr; } .panorama img { min-height: 42vh; } footer nav { margin-left: 0; }
 }
-@media (max-width: 800px) { .maquete { aspect-ratio: 4/5; max-height: 74vh; width: 100%; } }
+@media (max-width: 800px) { .maquete { aspect-ratio: 5/8; max-height: 78vh; width: 100%; } }
 @media (max-width: 420px) { .listas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }

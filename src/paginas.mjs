@@ -1,5 +1,6 @@
 import { site, doacao, obra, videos } from './dados.mjs';
 import { fotos } from './fotos.mjs';
+import { pontoDaFoto } from './pontos-fotos.mjs';
 
 const num = (n) => n.toLocaleString('pt-BR');
 export const img = (id, { sizes = '100vw', eager = false } = {}) => {
@@ -8,6 +9,7 @@ export const img = (id, { sizes = '100vw', eager = false } = {}) => {
   return `<img src="img/${id}-${larguras.at(-1)}.webp" srcset="${larguras.map((l) => `img/${id}-${l}.webp ${l}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${fotos[id][0]}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 };
 const foto = (id, classe = '', legenda = true) => `<figure class="foto ${classe}">${img(id, { sizes: classe.includes('larga') ? '(min-width: 1200px) 1100px, 92vw' : '(min-width: 900px) 460px, 92vw' })}${legenda ? `<figcaption>${fotos[id][1]}</figcaption>` : ''}</figure>`;
+const no3d = (id) => foto(id).replace('</figcaption>', ` <a class="no3d" href="novo-mosteiro.html#3d=${pontoDaFoto(id)}">Ver no 3D</a></figcaption>`);
 const ornamento = `<svg class="ornamento" viewBox="0 0 400 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path id="o" d="M192 22C176 4 150 4 150 18c0 10 14 11 15 2M170 30c-14 12-38 8-46-4-6-9-20-8-20 1 0 8 11 8 12 1M108 22H16"/><use href="#o" transform="matrix(-1 0 0 1 400 0)"/><path d="M200 6v32M191 15h18"/></g><g fill="currentColor"><circle cx="11" cy="22" r="4"/><circle cx="389" cy="22" r="4"/></g></svg>`;
 const abertura = (titulo, linhas = [], id) => `<section class="abertura${id ? ' com-foto' : ''}"><h1>${titulo}</h1>${ornamento}${linhas.map((l) => `<p>${l}</p>`).join('')}</section>${id ? `<div class="panorama">${img(id, { eager: true })}</div>` : ''}`;
 const titulo = (t, s) => `<h2>${t}</h2>${s ? `<p class="sub">${s}</p>` : ''}`;
@@ -81,13 +83,13 @@ export const paginas = [
     descricao: 'A construção do claustro e da igreja do Preciosíssimo Sangue em Carlópolis, Paraná: projeto, etapas, fotos e vídeos.',
     corpo: () => abertura('Edificar a casa do Senhor', ['O novo mosteiro', 'e a igreja do Preciosíssimo Sangue', 'Carlópolis, Paraná'], 'projeto-aereo')
       + `<p class="legenda-panorama">Projeto do conjunto, visto do alto</p>`
-      + `<section class="centro">${titulo('Passeie pela maquete', 'Dê a volta e entre na igreja')}<div class="maquete" data-maquete><img src="maquete.webp" width="1600" height="900" loading="lazy" alt="Maquete 3D: igreja de tijolos com duas torres, claustro, pátio, prédios da entrada e árvores"><button class="botao" type="button">Ver em 3D</button></div><p class="nota">Maquete ilustrativa, feita a partir das imagens do projeto. As medidas são aproximadas.</p></section>`
-      + `<section class="centro">${titulo('Por dentro da igreja', 'Como será')}${foto('projeto-interior', 'larga')}</section><section class="trio">${foto('projeto-altar')}${foto('projeto-nave')}${foto('projeto-vitrais')}</section>`
-      + `<section class="centro">${titulo('O claustro e os jardins', 'Como será')}</section><section class="trio">${foto('projeto-claustro')}${foto('projeto-claustro-encosta')}${foto('projeto-jardim')}</section><section class="centro"><p class="nota">Imagens ilustrativas do projeto; a construção pode ter diferenças.</p><p>${botao('galeria.html', 'Ver todas as imagens')}</p></section>`
+      + `<section class="centro">${titulo('Passeie pela maquete', 'Dê a volta e entre na igreja')}<div class="maquete" data-maquete><img src="maquete.webp" width="1600" height="900" loading="lazy" alt="Maquete 3D: igreja de tijolos com duas torres, claustro, pátio, prédios da entrada e árvores"><button class="botao" type="button">Ver em 3D</button></div><p class="nota">Toque em um lugar da maquete para ver as fotos do projeto e da obra. Maquete ilustrativa, feita a partir das imagens do projeto. As medidas são aproximadas, e o entorno é um desenho simplificado do lugar.</p></section>`
+      + `<section class="centro">${titulo('Por dentro da igreja', 'Como será')}${no3d('projeto-interior').replace('"foto ', '"foto larga')}</section><section class="trio">${no3d('projeto-altar')}${no3d('projeto-nave')}${no3d('projeto-vitrais')}</section>`
+      + `<section class="centro">${titulo('O claustro e os jardins', 'Como será')}</section><section class="trio">${no3d('projeto-claustro')}${no3d('projeto-claustro-encosta')}${foto('projeto-jardim')}</section><section class="centro"><p class="nota">Imagens ilustrativas do projeto; a construção pode ter diferenças.</p><p>${botao('galeria.html', 'Ver todas as imagens')}</p></section>`
       + duas(titulo('Por que construir', 'Uma casa para as que virão') + `<p>A casa de Jacarezinho fica no centro da cidade e tornou-se pequena para o número de irmãs. A vida contemplativa pede silêncio, e as novas vocações pedem espaço.</p><p>A resposta veio pela generosidade: um terreno doado no Sítio São João, no bairro Água da Limeira, em Carlópolis.</p>`, foto('obra-sao-jose'))
       + duas(titulo('A pedra fundamental', '24 de abril de 2022') + `<p>Dom Antônio Braz Benevente presidiu a Missa no próprio terreno. Depois, irmãs, sacerdotes e fiéis seguiram em procissão até o lugar da futura igreja, onde a primeira pedra foi abençoada.</p><p>A pedra é sinal de Cristo, sobre quem tudo se constrói.</p>`, foto('obra-terraplanagem'), 'inverte')
       + `<section class="centro">${titulo('Como está a obra', 'Situação publicada no ' + obra.quando)}<div class="etapas">${barra(obra.total)}${obra.andamento.map(barra).join('')}</div><div class="listas"><div><h3>Já concluído</h3><ul>${obra.prontas.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h3>Ainda por fazer</h3><ul>${obra.futuras.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></section>`
-      + `<section class="centro">${foto('obra-claustro-fora', 'larga')}</section><section class="trio">${foto('obra-claustro')}${foto('obra-arcos')}${foto('obra-igreja-pilares')}</section>`
+      + `<section class="centro">${foto('obra-claustro-fora', 'larga')}</section><section class="trio">${no3d('obra-claustro')}${foto('obra-arcos')}${no3d('obra-igreja-pilares')}</section>`
       + `<section class="centro">${titulo('Milhares de mãos')}<div class="numeros"><p><strong>5.407</strong>colaboradores em 2022, de 1.130 municípios</p><p><strong>9.388</strong>colaboradores em 2023, de 1.566 municípios</p></div></section>`
       + `<section class="centro">${titulo('Veja em vídeo')}<div class="videos">${videos.map(video).join('')}</div></section>`
       + faixa('Ajude a construir', 'Toda oferta, grande ou pequena, vira parede, teto e altar.', botao('ajude.html', 'Fazer uma doação')),
@@ -106,7 +108,7 @@ export const paginas = [
     arquivo: 'galeria.html', menu: 'Fotos', titulo: 'Fotos',
     descricao: 'Fotos da comunidade, da capela, da liturgia e da construção do novo mosteiro.',
     corpo: () => { const albuns = [...new Set(Object.values(fotos).map((f) => f[3]))]; return abertura('Fotos', ['A vida do mosteiro em imagens'])
-      + albuns.map((a) => `<section class="centro album">${titulo(a)}<div class="grade">${Object.keys(fotos).filter((id) => fotos[id][3] === a).map((id) => `<a href="img/${id}-${fotos[id].medidas.larguras.at(-1)}.webp" data-legenda="${fotos[id][1]}" data-credito="${fotos[id][2]}">${img(id, { sizes: '(min-width: 900px) 280px, 46vw' })}</a>`).join('')}</div></section>`).join(''); },
+      + albuns.map((a) => `<section class="centro album">${titulo(a)}<div class="grade">${Object.keys(fotos).filter((id) => fotos[id][3] === a).map((id) => `<a href="img/${id}-${fotos[id].medidas.larguras.at(-1)}.webp" ${pontoDaFoto(id) ? `data-ponto="${pontoDaFoto(id)}" ` : ''}data-legenda="${fotos[id][1]}" data-credito="${fotos[id][2]}">${img(id, { sizes: '(min-width: 900px) 280px, 46vw' })}</a>`).join('')}</div></section>`).join(''); },
   },
   {
     arquivo: 'ajude.html', menu: 'Como ajudar', titulo: 'Como ajudar',
