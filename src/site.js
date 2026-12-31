@@ -57,6 +57,17 @@ const obraPronta = (async () => {
     else if (tipo === 'partes') a.replaceChildren(...andamento.filter(([n]) => !/^conjunto/i.test(n)).slice(0, 2).map(barra));
     else { const itens = da(tipo); a.replaceChildren(...itens.map(([n]) => el('li', {}, n))); a.parentElement.hidden = !itens.length; }
   }
+  // Mês e ano: vale o mais recente da coluna, escrito como 12/2026, 01/12/2026, dez/2026 ou dezembro de 2026.
+  const coluna = cab.findIndex((c) => /^mes\b/.test(simples(c)));
+  const meses = coluna < 0 ? [] : linhas.map((l) => l[coluna]).filter(Boolean).map((t) => {
+    const [, m, ano] = simples(t).match(/^(?:\d{1,2} )?(\d{1,2}|[a-z]{3,}) (?:de )?(\d{4})$/) || [];
+    const n = /^\d/.test(m) ? +m : m ? 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ').indexOf(m.slice(0, 3)) + 1 : 0;
+    if (!(n >= 1 && n <= 12)) { console.warn('planilha: mês não entendido: ' + t); return 0; }
+    return ano * 12 + n - 1;
+  });
+  const ultimo = Math.max(0, ...meses);
+  const quando = ultimo ? new Date(Date.UTC(Math.floor(ultimo / 12), ultimo % 12, 15)).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  for (const e of document.querySelectorAll('[data-obra-quando]')) { e.querySelector('[data-com]').textContent = quando && ' em ' + quando; if (e.nextElementSibling?.matches('.sub')) e.nextElementSibling.hidden = !!quando; }
   window.obraAtual = andamento;
 })().catch((e) => console.warn(e.message));
 

@@ -31,18 +31,26 @@ export const doacao = {
 // Falta confirmar; vazio não aparece.
 export const mapasQuando = '';
 
-// [etapa, % arrecadado, % executado]. Mesma fonte, quadro "início do ano de 2026".
+// [etapa, % arrecadado, % executado]. Copiado da planilha em 31/12/2026.
 // Quem manda é a planilha do Google (ver README): o navegador do visitante a lê e troca estes dados.
 // Eles ficam como reserva, para quando a planilha não abre: atualize-os de vez em quando.
 export const obra = {
   planilha: '1vZDajWBjPtawOEjyHV0u4_oK3y-1oWGWldimBcXtKDI',
-  total: ['Conjunto da obra', 66.53, 51.03],
+  quando: '', // mês e ano destes números, por extenso (ex.: 'dezembro de 2026'); vazio, o título não mostra data
+  total: ['Conjunto da obra', 69.45, 52.45],
   andamento: [
-    ['Claustro, construção bruta', 100, 86.56],
-    ['Igreja, construção bruta', 100, 44.67],
+    ['Claustro, construção bruta', 100, 88.69],
+    ['Igreja, construção bruta', 100, 49.67],
+    ['Projetos', 100, 100],
+    ['Terraplanagem', 100, 100],
+    ['Rede elétrica até o terreno', 100, 100],
+    ['Poço artesiano', 100, 100],
+    ['Gramado de contenção', 100, 100],
+    ['Infraestrutura', 100, 100],
+    ['Acabamentos e mobília', 42.94, 0],
   ],
-  prontas: ['Projetos', 'Terraplanagem', 'Rede elétrica até o terreno', 'Poço artesiano', 'Gramado de contenção', 'Infraestrutura'],
-  futuras: ['Hospedaria geral', 'Hospedaria dos padres', 'Atendimento de apoio', 'Praça de alimentação', 'Oficinas', 'Fábrica de velas', 'Acabamentos e mobília'],
+  prontas: [],
+  futuras: ['Hospedaria geral', 'Hospedaria dos padres', 'Atendimento de apoio', 'Praça de alimentação', 'Oficinas', 'Fábrica de velas'],
 };
 
 export const videos = [
