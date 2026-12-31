@@ -11,7 +11,7 @@ python3 -m http.server 8123 --bind 127.0.0.1 --directory dist
 - `src/dados.mjs`: endereço, telefone, horários, doações, andamento da obra e vídeos. Campo vazio não aparece.
 - `src/paginas.mjs`: textos. `src/estilo.css`: visual (inspirado em benedictinesofmary.org/ava, com as cores do mosteiro).
 - `fotos/` e `src/fotos.mjs`: cada foto precisa de descrição, legenda, crédito e álbum; o build recusa foto sem cadastro.
-- `src/maquete.mjs`: maquete 3D de "O novo mosteiro" (three.js), modelada a olho pelas imagens do projeto. Se o arquiteto ceder o arquivo original, ele a substitui. `public/maquete.webp` é a capa: mudou a maquete, refaça a captura.
+- `src/maquete.mjs` (fora) e `src/maquete-interior.mjs` (dentro da igreja): maquete 3D de "O novo mosteiro" (three.js), modelada a olho pelas imagens do projeto e pelas fotos da obra. Se o arquiteto ceder o arquivo original, ele a substitui. `public/maquete.webp` é a capa: mudou a maquete, refaça a captura.
 
 ## Antes de divulgar
 

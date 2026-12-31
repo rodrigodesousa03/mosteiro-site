@@ -1,5 +1,5 @@
 // arquivo em fotos/ → [descrição, legenda, crédito, álbum]. Álbum vazio: fora da galeria.
-const alex = 'Divulgação / Padre Alex Nogueira', rota = 'Rota do Rosário', rc = 'Roberto Carlos / Rota do Rosário', dioc = 'Mosteiro / Pascom Diocese de Jacarezinho', ave = 'Divulgação / Revista Ave Maria';
+const alex = 'Divulgação / Padre Alex Nogueira', rota = 'Rota do Rosário', rc = 'Roberto Carlos / Rota do Rosário', dioc = 'Mosteiro / Pascom Diocese de Jacarezinho', ave = 'Divulgação / Revista Ave Maria', projeto = 'Imagem ilustrativa do projeto';
 export const fotos = {
   irmas: ['Comunidade de irmãs reunida, de hábito marrom e véu branco, diante de um crucifixo de madeira', 'A comunidade reunida', 'Acervo do mosteiro', 'A comunidade'],
   'irmas-capela': ['Irmãs de manto branco e véu preto diante do altar da capela', 'Irmãs na capela, depois da renovação dos votos, em 2018', rc, 'A comunidade'],
@@ -31,8 +31,20 @@ export const fotos = {
   altar: ['Altar entalhado com o Santíssimo exposto', 'O altar da capela', rota, 'A capela'],
   'capela-altar': ['Retábulo com imagem de Nossa Senhora e flores', 'O altar nos 80 anos da capela', rc, 'A capela'],
   crucifixo: ['Crucifixo sobre fundo vermelho', 'O crucifixo do altar', rc, 'A capela'],
-  'projeto-igreja': ['Imagem do projeto: igreja de tijolos com duas torres', 'Projeto da nova igreja', alex, 'O novo mosteiro'],
-  'projeto-aereo': ['Imagem do projeto: vista aérea da igreja e do pátio', 'Projeto do conjunto, visto do alto', ave, 'O novo mosteiro'],
+  'projeto-igreja': ['Imagem do projeto: igreja de tijolos com duas torres', 'Projeto da nova igreja', alex, 'O projeto'],
+  'projeto-aereo': ['Imagem do projeto: vista aérea da igreja e do pátio', 'Projeto do conjunto, visto do alto', ave, 'O projeto'],
+  'projeto-patio': ['Imagem do projeto: igreja, palmeiras e pátio de entrada sob o céu azul', 'A igreja e o pátio de entrada', projeto, 'O projeto'],
+  'projeto-lateral': ['Imagem do projeto: lateral da igreja, com o lago ao fundo', 'A lateral da igreja e o lago', projeto, 'O projeto'],
+  'projeto-interior': ['Imagem do projeto: nave da igreja com bancos de madeira, vitrais e altar ao fundo', 'A nave, vista da entrada', projeto, 'O projeto'],
+  'projeto-altar': ['Imagem do projeto: altar de madeira entalhada sob um baldaquino, com o quadro do Cristo ao centro', 'O altar', projeto, 'O projeto'],
+  'projeto-nave': ['Imagem do projeto: nave vista do altar, com as três portas em arco', 'A nave, vista do altar', projeto, 'O projeto'],
+  'projeto-presbiterio': ['Imagem do projeto: presbitério com colunas de madeira e vitrais', 'O presbitério', projeto, 'O projeto'],
+  'projeto-vitrais': ['Imagem do projeto: três janelas em arco com vitrais coloridos na parede de tijolos', 'Os vitrais', projeto, 'O projeto'],
+  'projeto-claustro': ['Imagem do projeto: claustro de tijolos com dois andares de arcos', 'Os arcos do claustro', projeto, 'O projeto'],
+  'projeto-claustro-varanda': ['Imagem do projeto: claustro com varanda no andar de cima ao entardecer', 'A varanda do claustro', projeto, 'O projeto'],
+  'projeto-claustro-encosta': ['Imagem do projeto: claustro ao pé da encosta, com a igreja no alto', 'O claustro, abaixo da igreja', projeto, 'O projeto'],
+  'projeto-arcadas': ['Imagem do projeto: prédio térreo rodeado de arcos, ao entardecer', 'As arcadas', projeto, 'O projeto'],
+  'projeto-jardim': ['Imagem do projeto: jardim com palmeiras e arcadas ao pôr do sol', 'O jardim', projeto, 'O projeto'],
   'obra-sao-jose': ['Imagem de São José com o Menino diante do canteiro de obras', 'São José diante da obra', alex, 'O novo mosteiro'],
   'obra-claustro-fora': ['Prédio de tijolos de dois andares em construção sobre a grama', 'O claustro em construção, em 2026', alex, 'O novo mosteiro'],
   'obra-claustro': ['Pátio do claustro cercado por dois andares em construção', 'O pátio do claustro, em 2026', alex, 'O novo mosteiro'],
