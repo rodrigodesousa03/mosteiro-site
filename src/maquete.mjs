@@ -16,8 +16,9 @@ const pontos = [
   { nome: 'Pórtico', em: [0, 13, 5], olhar: [0, 6, 0], de: [9, 6, 34], texto: 'Três portas em arco e, acima delas, a rosácea.' },
   { nome: 'Claustro', em: [0, 8, -118], olhar: [0, -3, -118], de: [88, 48, -212], texto: `Dois andares de arcos em volta de um pátio, abaixo da igreja. ${executado('Claustro')}` },
   { nome: 'Galeria', em: [-23.5, 11, -2], olhar: [-20, 4, -2], de: [16, 17, 40], texto: 'Arcos e pináculos ao lado da igreja.' },
-  { nome: 'Pátio', em: [8, 3, 30], olhar: [0, 3, 24], de: [44, 34, 82], texto: 'O espaço de acolhida, diante da igreja.' },
-  { nome: 'Entrada', em: [0, 9, 96], olhar: [0, 4, 84], de: [34, 30, 166], texto: 'Os prédios da entrada têm arcadas em toda a volta e repetem os pináculos da igreja.' },
+  { nome: 'Jardim', em: [-10, 8.5, 71], olhar: [-7, 2.5, 74], de: [9, 13, 30], texto: 'São José com o Menino, entre palmeiras, diante do pátio e voltado para a igreja.' },
+  { nome: 'Pátio', em: [8, 3, 34], olhar: [0, 3, 30], de: [48, 40, 92], texto: 'O espaço de acolhida, diante da igreja.' },
+  { nome: 'Entrada', em: [0, 9, 122], olhar: [0, 4, 108], de: [38, 34, 196], texto: 'Os prédios da entrada têm arcadas em toda a volta e repetem os pináculos da igreja.' },
 ];
 
 function textura(lado, pinta, px = 256) {
@@ -88,9 +89,9 @@ function construir(cena) {
   const B = PATAMAR;
   caixa('grama', 0, -0.6, (FRENTE - 50.9) / 2, 2 * LADO, 0.6, FRENTE + 50.9); caixa('grama', 0, B - 0.6, (FUNDO - 62.9) / 2, 2 * LADO, 0.6, -FUNDO - 62.9);
   em(0, 0, -53.9, Math.PI / 2, () => extruda('grama', new T.Shape([new T.Vector2(-3, -0.02), new T.Vector2(-3, B), new T.Vector2(9, B)]), 2 * LADO, 0, 0, -LADO));
-  caixa('piso', 53, 0, 40, 6, 0.08, 178); caixa('piso', 53, B, -120, 6, 0.08, 112); em(53, 0, -56.9, 0, () => por('piso', new T.BoxGeometry(6, 0.1, 13.9).rotateX(-Math.atan2(7, 12)), 0, -3.45, 0)); caixa('piso', 41, 0, 40, 20, 0.07, 6);
+  caixa('piso', 53, 0, 40, 6, 0.08, 178); caixa('piso', 53, B, -120, 6, 0.08, 112); em(53, 0, -56.9, 0, () => por('piso', new T.BoxGeometry(6, 0.1, 13.9).rotateX(-Math.atan2(7, 12)), 0, -3.45, 0)); caixa('piso', 39.5, 0, 16.3, 23, 0.07, 12); caixa('piso', 45, 0, 104, 14, 0.07, 4);
   em(0, B, 0, 0, () => { caixa('piso', 0, 0, -118, 70, 0.08, 62); caixa('grama', 0, 0, -118, 34, 0.16, 26); caixa('piso', 0, 0, -118, 34, 0.2, 2.4); caixa('piso', 0, 0, -118, 2.4, 0.2, 26); });
-  caixa('piso', 3, 0, 28, 50, 0.08, 45); caixa('piso', 28.5, 0, -16, 11, 0.07, 50); caixa('piso', 26, 0, 66, 13, 0.07, 32); caixa('piso', 0, 0, 92, 11, 0.09, 42); caixa('piso', 0, 0, 74, 62, 0.08, 7);
+  caixa('piso', 3, 0, 33.2, 50, 0.08, 55.5); for (const z of [32, 37.2, 55]) for (let x = -20; x <= 26; x += 2.9) caixa('pedra', x, 0.08, z, 0.13, 0.02, 4.8); caixa('piso', 28.5, 0, -16, 11, 0.07, 50); caixa('piso', 26, 0, 86, 13, 0.07, 18); caixa('piso', 0, 0, 124, 4, 0.09, 54); caixa('piso', 0, 0, 104, 78, 0.08, 4); caixa('piso', 35, 0, 90, 34, 0.06, 4);
   for (const [x, z, w, d] of [[17, 5.5, 12, 8], [18, -14, 9, 15], [-15, 3, 5, 9]]) { caixa('pedra', x, 0, z, w + 0.5, 0.2, d + 0.5); caixa('grama', x, 0, z, w, 0.26, d); }
 
   // Torres
@@ -173,10 +174,24 @@ function construir(cena) {
       }); }
     });
   };
-  predio(-31, 17, 52, 68, 8); predio(-43, -9, 84, 106); predio(9, 43, 84, 106);
+  predio(-31, 17, 78, 94, 8); predio(-38, -6, 109, 135); predio(6, 38, 109, 135);
+
+  // Praça ao lado, com canteiro redondo
+  por('pedra', new T.CylinderGeometry(2.6, 2.6, 0.5, 28), 26, 0.25, 86); por('grama', new T.CylinderGeometry(2.3, 2.3, 0.56, 28), 26, 0.28, 86);
+  // Jardim de São José, entre o pátio e os prédios da entrada (fotos projeto-jardim, obra-sao-jose e a vista aérea)
+  caixa('piso', -1, 0, 66, 62, 0.07, 1.6); caixa('piso', -10, 0, 70.6, 11, 0.1, 7.6);
+  for (const [a, b] of [[-31, 15], [18, 31]]) { const L = b - a, n = Math.round(L / 0.55); caixa('pedra', (a + b) / 2, 0, 75.6, L, 0.22, 0.5); caixa('pedra', (a + b) / 2, 1, 75.6, L, 0.18, 0.5); for (let i = 0; i <= n; i++) por('pedra', new T.CylinderGeometry(0.09, 0.14, 0.8, 6), a + L / n * i, 0.62, 75.6, 0, true); for (const x of [a, b]) caixa('pedra', x, 0, 75.6, 0.6, 1.4, 0.6); }
+  em(-10, 0.1, 71, Math.PI, () => { // de frente para a igreja: o Menino no braço, o lírio e a mão erguida
+    caixa('pedra', 0, 0, 0, 3.2, 0.3, 3.2); caixa('pedra', 0, 0.3, 0, 2.3, 0.3, 2.3); caixa('pedra', 0, 0.6, 0, 1.5, 1.5, 1.5); caixa('pedra', 0, 2.1, 0, 2, 0.2, 2);
+    const bola = (x, y, z, r, a = 1) => por('pedra', new T.SphereGeometry(r, 14, 10).scale(1, a, 1), x, y, z, 0, true);
+    por('pedra', new T.CylinderGeometry(0.38, 0.72, 2.1, 16), 0, 3.35, 0, 0, true); bola(0, 4.35, 0, 0.46, 0.8); bola(0, 5.02, 0.04, 0.26, 1.15);
+    haste('pedra', [-0.4, 4.45, 0], [-0.78, 4.6, 0.15], 0.13); haste('pedra', [-0.78, 4.6, 0.15], [-0.86, 5.35, 0.2], 0.1); bola(-0.87, 5.45, 0.2, 0.12, 1.3);
+    haste('pedra', [0.4, 4.4, 0], [0.62, 4.1, 0.42], 0.13); por('pedra', new T.CylinderGeometry(0.15, 0.26, 0.8, 12), 0.55, 4.5, 0.32, 0, true); bola(0.55, 5.03, 0.32, 0.18); haste('pedra', [0.62, 4.1, 0.4], [0.98, 5.7, 0.3], 0.035); for (const [x, y] of [[0.98, 5.8], [0.86, 5.68], [1.1, 5.66]]) bola(x, y, 0.3, 0.11);
+    for (const s of [-1, 1]) { caixa('pedra', s * 4, 0.42, 0, 2.2, 0.16, 0.8); for (const k of [-0.75, 0.75]) caixa('pedra', s * 4 + k, 0, 0, 0.3, 0.42, 0.7); }
+  });
 
   // Muro com pináculos do lado direito
-  caixa('tijolo', 35.2, 0, 1, 0.5, 2.3, 92); caixa('pedra', 35.2, 2.3, 1, 0.8, 0.22, 92); for (let z = -45; z <= 47; z += 7.66) pinaculo(35.2, z, 3.4, 0.85);
+  for (const [a, b] of [[-45, 8.6], [24, 47]]) { caixa('tijolo', 35.2, 0, (a + b) / 2, 0.5, 2.3, b - a); caixa('pedra', 35.2, 2.3, (a + b) / 2, 0.8, 0.22, b - a); } for (let z = -45; z <= 47; z += 7.66) if (z < 10 || z > 22) pinaculo(35.2, z, 3.4, 0.85); // aberto onde a estrada chega
 
   montar(cena);
 
@@ -186,12 +201,12 @@ function construir(cena) {
   const arv = [], poe = (x, z, y = 0) => { const e = 0.85 + acaso() * 0.45; arv.push([x + (acaso() - 0.5) * 2, z + (acaso() - 0.5) * 2, e, y / e]); };
   for (let z = -172; z < -70; z += 5) { poe(-47, z, B); if (z < -100 || z > -84) poe(46, z, B); }
   for (const x of [-9, 9]) for (const z of [-124, -112]) poe(x, z, B);
-  for (let z = -48; z < 80; z += 4.6) { poe(-39, z); poe(-44, z + 2.3); poe(39, z); poe(44, z + 2.3); }
-  for (let x = -30; x < 19; x += 5.2) poe(x, 79.5);
-  for (const x of [30, 34]) for (const z of [36, 41, 46]) poe(x, z);
+  const passagens = [[7, 26], [84, 96], [99, 109]];
+  for (let z = -48; z < 138; z += 4.6) { poe(-42.5, z); poe(-47, z + 2.3); for (const [x, w] of [[42, z], [46, z + 2.3]]) if (!passagens.some(([a, b]) => w > a && w < b)) poe(x, w); }
+  for (let x = -30; x < 32; x += 5.6) poe(x, 99.5);
   repete(copa(2), folha, arv, ['#4f6e33', '#5b7a3b', '#46642d', '#648243']); repete(new T.CylinderGeometry(0.16, 0.28, 3.2, 7).translate(0, 1.6, 0), tronco, arv);
   arredores(cena, repete, cor, acaso);
-  const palmas = [[13.4, 7.4, 1.05], [19.6, 5.2, 1.15], [17.6, -10.5, 1.1], [18.4, -17.5, 1.1], [-15, 4, 1.05]], [fronde, matFronde] = palma();
+  const palmas = [[13.4, 7.4, 1.05], [19.6, 5.2, 1.15], [17.6, -10.5, 1.1], [18.4, -17.5, 1.1], [-15, 4, 1.05], [9, 70.5, 1.2], [-23, 70.5, 1.2]], [fronde, matFronde] = palma();
   repete(fronde, matFronde, palmas.map(([x, z, e]) => [x, z, e, 5.6 * e])); repete(new T.CylinderGeometry(0.3, 0.4, 5.7, 9).translate(0, 2.85, 0), cor('#7a6248'), palmas); repete(new T.SphereGeometry(0.55, 10, 8).translate(0, 5.4, 0), cor('#6d5a34'), palmas);
 }
 
@@ -202,8 +217,8 @@ function iniciar(caixaDom) {
   const cena = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 1, 3200), ctl = new OrbitControls(cam, tela);
   construir(cena); ceu(cena, r);
   cena.add(new T.HemisphereLight('#e8f0ff', '#8d8a5c', 0.45));
-  const sol = new T.DirectionalLight('#ffeccb', 3.6); sol.position.set(105, 110, 70); sol.target.position.set(0, 0, -32); sol.castShadow = true; sol.shadow.mapSize.setScalar(innerWidth < 800 ? 2048 : 4096); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.12;
-  Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 125, bottom: -125, near: 5, far: 420 }); cena.add(sol, sol.target);
+  const sol = new T.DirectionalLight('#ffeccb', 3.6); sol.position.set(105, 110, 58); sol.target.position.set(0, 0, -4); sol.castShadow = true; sol.shadow.mapSize.setScalar(innerWidth < 800 ? 2048 : 4096); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.12;
+  Object.assign(sol.shadow.camera, { left: -180, right: 180, top: 140, bottom: -140, near: 5, far: 460 }); cena.add(sol, sol.target);
   Object.assign(ctl, { enablePan: false, enableZoom: false, enableDamping: true, dampingFactor: 0.08, minDistance: 24, maxDistance: 430, maxPolarAngle: 1.47, rotateSpeed: 0.7 });
 
   caixaDom.replaceChildren(tela); caixaDom.classList.add('ativa');
@@ -220,8 +235,8 @@ function iniciar(caixaDom) {
   caixaDom.append(ficha, barra);
 
   const rotuloFora = tela.getAttribute('aria-label'); let interior = null;
-  const geral = { olhar: [-4, 7, 2], de: [122, 60, 200] }, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const emPe = { olhar: [0, 6, -4], de: [68, 84, 172] }; // tela em pé: de mais alto, a maquete ocupa a altura
+  const geral = { olhar: [-3, 4, 22], de: [136, 74, 232] }, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const emPe = { olhar: [0, 4, 12], de: [74, 104, 214] }; // tela em pé: de mais alto, a maquete ocupa a altura
   let dentro = null, giro = 0, mira = 0, voo = null, pedido = 0; const v = new T.Vector3();
   const pinta = () => { if (!pedido) pedido = requestAnimationFrame(quadro); };
   // Em tela estreita, a câmera recua para caber a mesma largura.
@@ -285,7 +300,9 @@ function iniciar(caixaDom) {
       if (voo) { const k = Math.min(1, Math.max(0, (agora - voo.t0) / (voo.dura || 1500))), e = k * k * (3 - 2 * k); cam.position.lerpVectors(voo.p0, voo.pos, e); giro = voo.g0 + (voo.g1 - voo.g0) * e; mira = voo.m0 + (voo.m1 - voo.m0) * e; if (k === 1) voo = null; else pinta(); }
       cam.rotation.set(mira, giro, 0, 'YXZ'); r.render(dentro, cam); return;
     }
-    if (voo) { const k = Math.min(1, Math.max(0, (agora - voo.t0) / 1300)), e = k * k * (3 - 2 * k); cam.position.lerpVectors(voo.p0, voo.pos, e); cam.position.y += Math.sin(e * Math.PI) * voo.p0.distanceTo(voo.pos) * 0.12; ctl.target.lerpVectors(voo.a0, voo.alvo, e); if (k === 1) { const fim = voo.fim; voo = null; if (fim) return fim(); } else pinta(); }
+    if (voo) { const k = Math.min(1, Math.max(0, (agora - voo.t0) / 1300)), e = k * k * (3 - 2 * k); // A câmera contorna o alvo (ângulos e distância), sem cruzar por cima dele
+      const s0 = new T.Spherical().setFromVector3(v.subVectors(voo.p0, voo.a0)), s1 = new T.Spherical().setFromVector3(v.subVectors(voo.pos, voo.alvo)), volta = Math.atan2(Math.sin(s1.theta - s0.theta), Math.cos(s1.theta - s0.theta)), arco = Math.sin(e * Math.PI) * Math.min(0.25, Math.abs(volta) * 0.12);
+      ctl.target.lerpVectors(voo.a0, voo.alvo, e); cam.position.setFromSphericalCoords(s0.radius * (s1.radius / s0.radius) ** e, Math.max(0.2, s0.phi + (s1.phi - s0.phi) * e - arco), s0.theta + volta * e).add(ctl.target); if (k === 1) { const fim = voo.fim; voo = null; if (fim) return fim(); } else pinta(); }
     ctl.update(); r.render(cena, cam); // enquanto há inércia, update() dispara "change" e pede outro quadro
     const W = tela.clientWidth, H = tela.clientHeight;
     if (!caixaDom.classList.contains('estreita')) marcas.forEach((b, i) => { v.set(...pontos[i].em).project(cam); const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, m = b.offsetWidth / 2; b.style.transform = `translate(${x - m}px, ${y - 34}px)`; b.style.visibility = v.z < 1 && x > m && x < W - m && y > 34 && y < H - 60 ? '' : 'hidden'; });

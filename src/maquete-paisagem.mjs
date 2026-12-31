@@ -43,10 +43,12 @@ const matas = [
   ...[[[895, 295], [965, 130], [1050, 60], [1080, 100], [1110, 180], [1080, 290]], [[620, 75], [720, 95], [820, 130], [905, 140], [860, 190], [800, 170], [690, 135], [620, 105]], [[505, 335], [555, 332], [558, 395], [505, 405]], [[605, 445], [690, 445], [700, 505], [770, 535], [880, 640], [600, 610]], [[815, 235], [835, 235], [838, 290], [815, 292]]].map((q) => q.map(perto)),
   ...[[[545, 400], [600, 365], [610, 430], [590, 500], [515, 560], [500, 470]], [[1030, 400], [1090, 340], [1190, 330], [1230, 400], [1210, 520], [1140, 560], [1120, 450]], [[1085, 180], [1150, 110], [1215, 20], [1240, 40], [1170, 160], [1110, 250]], [[640, 70], [690, 95], [670, 190], [655, 170]]].map((q) => q.map(longe)),
 ];
-const estradas = [[perto, 6, '#8f8a82', [[520, 262], [600, 285], [690, 312], [735, 296], [900, 297], [1090, 297], [1180, 268], [1396, 183], [1600, 110]]], [perto, 5, '#a08a70', [[680, 385], [677, 470], [682, 560], [800, 585], [980, 640]]], [perto, 5, '#a08a70', [[682, 560], [560, 425], [496, 412], [420, 380]]], [longe, 7, '#a39a8c', [[985, 40], [1012, 250], [1025, 440], [1045, 560], [1060, 700]]], [longe, 6, '#a08a70', [[780, 370], [860, 410], [1025, 440]]], [longe, 6, '#a08a70', [[480, 410], [560, 370], [585, 340]]]];
+// Estrada de terra que chega ao mosteiro, já em metros: vem das lavouras e entra ao lado do pátio
+const acesso = [[50, 16.3], [58, 16.3], [68, 14.5], [80, 14], [92, 20], [101, 36], [108, 62], [118, 97], [133, 141], [163, 250], [204, 453], [270, 544], [445, 758], [602, 963]];
+const estradas = [[(p) => p, 6, '#a08a70', acesso.slice(8)], [perto, 5, '#a08a70', [[680, 385], [677, 470], [682, 560], [800, 585], [980, 640]]], [perto, 5, '#a08a70', [[682, 560], [560, 425], [496, 412], [420, 380]]], [longe, 7, '#a39a8c', [[985, 40], [1012, 250], [1025, 440], [1045, 560], [1060, 700]]], [longe, 6, '#a08a70', [[780, 370], [860, 410], [1025, 440]]], [longe, 6, '#a08a70', [[480, 410], [560, 370], [585, 340]]]];
 const dentroDe = (q, x, z) => { let d = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > z) !== (q[j][1] > z) && x < (q[j][0] - q[i][0]) * (z - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) d = !d; return d; };
 const margem = (x, z) => { let m = 1e9; for (let i = 0, j = represa.length - 1; i < represa.length; j = i++) { const [a, b] = represa[j], [c, d] = represa[i], u = c - a, v = d - b, t = T.MathUtils.clamp(((x - a) * u + (z - b) * v) / (u * u + v * v), 0, 1); m = Math.min(m, Math.hypot(x - a - t * u, z - b - t * v)); } return dentroDe(represa, x, z) ? -m : m; };
-export const AGUA = -16, LADO = 62, FUNDO = -178, FRENTE = 132, PATAMAR = -7;
+export const AGUA = -16, LADO = 62, FUNDO = -178, FRENTE = 152, PATAMAR = -7;
 
 function altura(x, z) {
   const passo = T.MathUtils.clamp((-50.9 - z) / 12, 0, 1), suave = T.MathUtils.smoothstep(-z, 0, 150), k = T.MathUtils.smoothstep(Math.abs(x), LADO, 170);
@@ -79,8 +81,16 @@ export function arredores(cena, repete, cor, acaso) {
   const chao = new T.Mesh(geo, new T.MeshStandardMaterial({ map: t, roughness: 1 })); chao.receiveShadow = true; cena.add(chao);
   const agua = new T.Mesh(new T.PlaneGeometry(4600, 4600).rotateX(-Math.PI / 2), cor('#3f6f88', { roughness: 0.14, metalness: 0.2 })); agua.position.y = AGUA; cena.add(agua);
 
+  // Estrada de acesso: uma faixa que acompanha o relevo, com as marcas das rodas
+  const no2 = (E, v) => { let i = 0; while (i < E.length - 2 && E[i + 1] < v) i++; return [i, (v - E[i]) / (E[i + 1] - E[i])]; };
+  const piso = (x, z) => { if (Math.abs(x) <= LADO && z >= FUNDO && z <= FRENTE) return 0.07; const [i, u] = no2(X, x), [j, v] = no2(Z, z), h = (a, b) => pos[(b * X.length + a) * 3 + 1]; return Math.max(altura(x, z), (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v) + 0.12; };
+  const via = new T.CatmullRomCurve3(acesso.map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getSpacedPoints(420), faixa = [[-4, '#69823c'], [-3, '#94805a'], [-1.9, '#b3966f'], [-1, '#c2a57e'], [0, '#9c8660'], [1, '#c2a57e'], [1.9, '#b3966f'], [3, '#94805a'], [4, '#69823c']], ve = [], co = [], ie = [], n = faixa.length;
+  via.forEach((p, i) => { const a = via[Math.max(0, i - 1)], b = via[Math.min(via.length - 1, i + 1)], c = Math.hypot(b.x - a.x, b.z - a.z), dx = (b.z - a.z) / c, dz = (a.x - b.x) / c; faixa.forEach(([l, k], j) => { const x = p.x + dx * l, z = p.z + dz * l; ve.push(x, piso(x, z), z); co.push(...new T.Color(k).toArray()); if (i && j) { const q = i * n + j; ie.push(q, q - 1, q - n, q - 1, q - n - 1, q - n); } }); });
+  const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(ve, 3)); ge.setAttribute('color', new T.Float32BufferAttribute(co, 3)); ge.setIndex(ie); ge.computeVertexNormals();
+  const estrada = new T.Mesh(ge, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); estrada.receiveShadow = true; cena.add(estrada);
+
   // Árvores das matas e algumas soltas no pasto
-  const pes = [], planta = (x, z, e) => { if (margem(x, z) > 6) pes.push([x, z, e, (altura(x, z) - 0.6) / e]); };
+  const pes = [], planta = (x, z, e) => { if (margem(x, z) > 6 && !(Math.abs(x) < LADO && z > FUNDO && z < FRENTE) && !via.some((p) => Math.hypot(p.x - x, p.z - z) < 9)) pes.push([x, z, e, (altura(x, z) - 0.6) / e]); };
   for (const q of matas) { const xs = q.map((p) => p[0]), zs = q.map((p) => p[1]), a = Math.min(...xs), b = Math.max(...xs), d = Math.min(...zs), f = Math.max(...zs), n = Math.min(330, (b - a) * (f - d) / 60); for (let i = 0; i < n; i++) { const x = a + acaso() * (b - a), z = d + acaso() * (f - d); if (dentroDe(q, x, z)) planta(x, z, 1.5 + acaso() * 1.2 + (Math.hypot(x, z) > 700 ? 1.6 : 0)); } }
   for (let i = 0; i < 110; i++) { const a = acaso() * 7, r = 130 + acaso() * 620; planta(r * Math.cos(a), r * Math.sin(a), 1.1 + acaso()); }
   repete(copa(1), cor('#fff', { vertexColors: true }), pes, ['#3f5a2e', '#486434', '#385228', '#52703a']);

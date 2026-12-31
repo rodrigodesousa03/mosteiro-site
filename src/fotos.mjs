@@ -44,7 +44,7 @@ export const fotos = {
   'projeto-claustro-varanda': ['Imagem do projeto: claustro com varanda no andar de cima ao entardecer', 'A varanda do claustro', projeto, 'O projeto'],
   'projeto-claustro-encosta': ['Imagem do projeto: claustro ao pé da encosta, com a igreja no alto', 'O claustro, abaixo da igreja', projeto, 'O projeto'],
   'projeto-arcadas': ['Imagem do projeto: prédio térreo rodeado de arcos, ao entardecer', 'As arcadas', projeto, 'O projeto'],
-  'projeto-jardim': ['Imagem do projeto: jardim com palmeiras e arcadas ao pôr do sol', 'O jardim', projeto, 'O projeto'],
+  'projeto-jardim': ['Imagem do projeto: jardim com palmeiras e arcadas ao pôr do sol', 'O jardim de São José', projeto, 'O projeto'],
   'obra-sao-jose': ['Imagem de São José com o Menino diante do canteiro de obras', 'São José diante da obra', alex, 'O novo mosteiro'],
   'obra-claustro-fora': ['Prédio de tijolos de dois andares em construção sobre a grama', 'O claustro em construção, em 2026', alex, 'O novo mosteiro'],
   'obra-claustro': ['Pátio do claustro cercado por dois andares em construção', 'O pátio do claustro, em 2026', alex, 'O novo mosteiro'],
